@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Outfit } from "next/font/google";
+import { Inter, Outfit, Noto_Sans_Devanagari } from "next/font/google";
 import "./globals.css";
 import AnnouncementBar from "@/components/layout/AnnouncementBar";
 import Header from "@/components/layout/Header";
@@ -7,6 +7,7 @@ import CompanyIntro from "@/components/layout/CompanyIntro";
 import MarketTicker from "@/components/layout/MarketTicker";
 import Footer from "@/components/layout/Footer";
 import VoiceReader from "@/components/ui/VoiceReader";
+import SebiInvestorAwarenessPopup from "@/components/ui/SebiInvestorAwarenessPopup";
 import { ThemeProvider } from "@/components/theme-provider";
 
 const inter = Inter({
@@ -17,6 +18,12 @@ const inter = Inter({
 const outfit = Outfit({
   subsets: ["latin"],
   variable: "--font-display",
+});
+
+const notoSansDevanagari = Noto_Sans_Devanagari({
+  subsets: ["devanagari"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-devanagari",
 });
 
 export const metadata: Metadata = {
@@ -40,7 +47,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${inter.variable} ${outfit.variable} font-sans antialiased bg-background text-foreground min-h-screen flex flex-col selection:bg-primary/30 selection:text-primary`}
+        className={`${inter.variable} ${outfit.variable} ${notoSansDevanagari.variable} font-sans antialiased bg-background text-foreground min-h-screen flex flex-col selection:bg-primary/30 selection:text-primary`}
       >
         <a 
           href="#main-content" 
@@ -64,6 +71,7 @@ export default function RootLayout({
             </main>
             <Footer />
             <VoiceReader />
+            <SebiInvestorAwarenessPopup />
           </div>
         </ThemeProvider>
       </body>
